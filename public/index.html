@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>AI Movie Insight Builder</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#1e3c72,#2a5298);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+
+background:white;
+padding:30px;
+border-radius:12px;
+width:600px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+text-align:center;
+
+}
+
+h1{
+margin-bottom:20px;
+}
+
+.search-box{
+margin-bottom:20px;
+}
+
+input{
+
+padding:12px;
+width:65%;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:16px;
+
+}
+
+button{
+
+padding:12px 18px;
+background:#2a5298;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#1e3c72;
+
+}
+
+.result{
+
+margin-top:20px;
+text-align:left;
+
+}
+
+.poster{
+
+display:block;
+margin:auto;
+max-width:200px;
+border-radius:8px;
+
+}
+
+.info{
+margin-top:10px;
+font-size:15px;
+}
+
+.label{
+font-weight:bold;
+}
+
+.sentiment{
+
+margin-top:15px;
+padding:10px;
+background:#f4f4f4;
+border-radius:6px;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>AI Movie Insight Builder</h1>
+
+<div class="search-box">
+
+<input id="movieId" placeholder="Enter IMDb ID (tt0133093)">
+<button onclick="getMovie()">Search</button>
+
+</div>
+
+<div id="result" class="result"></div>
+
+</div>
+
+<script>
+
+async function getMovie(){
+
+const id=document.getElementById("movieId").value;
+
+const res=await fetch("/api/movie/"+id);
+const data=await res.json();
+
+const m=data.movie;
+
+document.getElementById("result").innerHTML=`
+
+<h2>${m.Title}</h2>
+
+<img class="poster" src="${m.Poster}">
+
+<div class="info"><span class="label">Year:</span> ${m.Year}</div>
+<div class="info"><span class="label">Rating:</span> ${m.imdbRating}</div>
+<div class="info"><span class="label">Cast:</span> ${m.Actors}</div>
+<div class="info"><span class="label">Plot:</span> ${m.Plot}</div>
+
+<div class="sentiment">
+<div><span class="label">AI Summary:</span> ${data.sentiment.summary}</div>
+<div><span class="label">Overall Sentiment:</span> ${data.sentiment.sentiment}</div>
+</div>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
